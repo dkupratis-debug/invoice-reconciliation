@@ -1,0 +1,34 @@
+# Invoice Reconciliation
+
+A small browser tool for comparing invoice IDs, currencies, and amounts across two exports. It surfaces duplicates and missing invoices before a support team reconciles the ledger. The bundled example is fictional.
+
+## Try it
+
+From this folder, run `python -m http.server 8768 --bind 127.0.0.1` and open `http://127.0.0.1:8768/`. The fictional example loads first. Paste your own two CSV exports to run another comparison.
+
+The example compares seven distinct invoice IDs. Two match. Five need review, including a 27-cent ledger discrepancy, a currency mismatch, and one duplicate source invoice. The **Include matches** checkbox shows the matched controls as well.
+
+## CSV format
+
+```csv
+invoice_id,currency,amount
+INV-100,USD,1250.00
+INV-101,USD,89.03
+```
+
+Use those three headers in that order. Supported currencies are USD, CAD, EUR, and GBP. Amounts take up to ten whole digits and two fractional digits. IDs are case-sensitive and can contain letters, digits, underscores, and hyphens. Simple quoted fields and Windows line endings are supported. Fields containing commas or embedded newlines are outside the format. A header-only export is valid.
+
+## Design
+
+- Amounts convert to integer cents before comparison. An equal numeric amount with a different currency still needs review.
+- Duplicate IDs get their own finding. A repeated amount is never picked as the authoritative value.
+- The page processes both exports in memory using local JavaScript. It sends no invoice data anywhere and clears stale results after editing.
+- Each file is limited to 500 rows and 64 KB. Validation errors identify the affected export and line.
+
+## Verify
+
+Run `node --test reconcile.test.mjs` from this folder with Node.js 22 or newer. The tests cover exact money comparison, duplicates, missing records, currency mismatches, and rejected input.
+
+## License
+
+[MIT](LICENSE)

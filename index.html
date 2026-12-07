@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice Reconciliation</title>
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-content">
+      <div>
+        <h1>Invoice reconciliation</h1>
+        <p>Compare a source export with the ledger. Find missing invoices, duplicates, and differences in amounts or currencies.</p>
+      </div>
+      <button id="load-example" class="secondary" type="button">Load fictional example</button>
+    </div>
+  </header>
+  <main class="wrap layout">
+    <form class="panel inputs" id="exports">
+      <h2>Invoice exports</h2>
+      <p id="schema">Paste CSV with <code>invoice_id,currency,amount</code>. The comparison runs in this browser.</p>
+      <label for="source">Source export</label>
+      <textarea id="source" rows="8" spellcheck="false" aria-describedby="schema"></textarea>
+      <label for="ledger">Ledger export</label>
+      <textarea id="ledger" rows="8" spellcheck="false" aria-describedby="schema"></textarea>
+      <button type="submit">Compare exports</button>
+      <p id="input-error" role="alert" hidden></p>
+      <noscript><p>Enable JavaScript to compare exports in the browser.</p></noscript>
+    </form>
+    <section class="panel results" aria-labelledby="results-title">
+      <div class="results-header">
+        <h2 id="results-title">Comparison results</h2>
+        <label class="filter"><input id="show-matches" type="checkbox"> Include matches</label>
+      </div>
+      <p id="status" role="status">Add two exports to begin.</p>
+      <div id="report" hidden>
+        <dl class="counts">
+          <div><dt>Invoice IDs reviewed</dt><dd id="checked"></dd></div>
+          <div><dt>Match</dt><dd id="matched"></dd></div>
+          <div><dt>Need review</dt><dd id="different"></dd></div>
+        </dl>
+        <div class="results-table" role="region" aria-label="Invoice results" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Invoice</th><th scope="col">Finding</th><th scope="col">Source</th><th scope="col">Ledger</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
