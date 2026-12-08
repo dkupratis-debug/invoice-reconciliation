@@ -66,15 +66,27 @@ function render() {
   }
 }
 
+function clearReport() {
+  report = undefined;
+  $("report").hidden = true;
+  $("rows").replaceChildren();
+  $("checked").textContent = "";
+  $("matched").textContent = "";
+  $("different").textContent = "";
+}
+
+function clearError() {
+  $("input-error").hidden = true;
+  $("input-error").textContent = "";
+}
+
 function compare() {
+  clearError();
   try {
     report = reconcile($("source").value, $("ledger").value);
-    $("input-error").hidden = true;
     render();
   } catch (error) {
-    report = undefined;
-    $("report").hidden = true;
-    $("rows").replaceChildren();
+    clearReport();
     $("status").textContent = "Resolve the export error to see a comparison.";
     $("input-error").textContent = error.message;
     $("input-error").hidden = false;
@@ -87,14 +99,25 @@ $("exports").addEventListener("submit", event => {
 });
 $("exports").addEventListener("input", () => {
   fictionalExample = false;
-  report = undefined;
-  $("report").hidden = true;
-  $("input-error").hidden = true;
+  clearReport();
+  clearError();
   $("status").textContent = "Exports edited. Compare again to refresh the results.";
 });
 $("show-matches").addEventListener("change", () => {
   if (report) render();
 });
+
+$("clear-exports").addEventListener("click", () => {
+  $("source").value = "";
+  $("ledger").value = "";
+  $("show-matches").checked = false;
+  fictionalExample = false;
+  clearReport();
+  clearError();
+  $("status").textContent = "Exports cleared. Add two exports to begin.";
+  $("source").focus();
+});
+
 function loadExample() {
   $("source").value = sourceExample;
   $("ledger").value = ledgerExample;

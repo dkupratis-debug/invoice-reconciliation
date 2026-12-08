@@ -72,7 +72,7 @@ button {
   cursor: pointer;
 }
 button:hover { background: var(--accent-hover); }
-.inputs button { margin-block-start: 1rem; }
+.input-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: 1rem; }
 button.secondary { background: var(--surface); color: var(--accent); }
 button.secondary:hover { background: var(--soft-accent); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
