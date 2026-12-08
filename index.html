@@ -23,10 +23,13 @@
       <h2>Invoice exports</h2>
       <p id="schema">Paste CSV with <code>invoice_id,currency,amount</code>. The comparison runs in this browser.</p>
       <label for="source">Source export</label>
-      <textarea id="source" rows="8" spellcheck="false" aria-describedby="schema"></textarea>
+      <textarea id="source" rows="8" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-describedby="schema"></textarea>
       <label for="ledger">Ledger export</label>
-      <textarea id="ledger" rows="8" spellcheck="false" aria-describedby="schema"></textarea>
-      <button type="submit">Compare exports</button>
+      <textarea id="ledger" rows="8" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-describedby="schema"></textarea>
+      <div class="input-actions">
+        <button type="submit">Compare exports</button>
+        <button id="clear-exports" class="secondary" type="button">Clear exports</button>
+      </div>
       <p id="input-error" role="alert" hidden></p>
       <noscript><p>Enable JavaScript to compare exports in the browser.</p></noscript>
     </form>
