@@ -1,5 +1,7 @@
 # Invoice Reconciliation
 
+[![CI on main](https://github.com/dkupratis-debug/invoice-reconciliation/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/dkupratis-debug/invoice-reconciliation/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
+
 A small browser tool for comparing invoice IDs, currencies, and amounts across two exports. It surfaces duplicates and missing invoices before a support team reconciles the ledger. The bundled example is fictional.
 
 ## Try it
