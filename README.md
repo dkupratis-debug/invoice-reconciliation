@@ -6,7 +6,9 @@ A small browser tool for comparing invoice IDs, currencies, and amounts across t
 
 ## Try it
 
-From this folder, run `python -m http.server 8768 --bind 127.0.0.1` and open `http://127.0.0.1:8768/`. The fictional example loads first. Paste your own two CSV exports to run another comparison.
+Open the [live demo](https://dkupratis-debug.github.io/invoice-reconciliation/) to try the fictional example. Paste two CSV exports to run another comparison in your browser.
+
+For a local copy, run `python -m http.server 8768 --bind 127.0.0.1` from this folder and open `http://127.0.0.1:8768/`.
 
 The example compares seven distinct invoice IDs. Two match. Five need review, including a 27-cent ledger discrepancy, a currency mismatch, and one duplicate source invoice. **Include matches** shows the matched controls. **Clear exports** empties the inputs and removes their results from the page.
 
