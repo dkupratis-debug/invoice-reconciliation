@@ -4,6 +4,8 @@
 
 A small browser tool for comparing invoice IDs, currencies, and amounts across two exports. It surfaces duplicates and missing invoices before a support team reconciles the ledger. The bundled example is fictional.
 
+![Animated demo of the fictional example in the browser. Five of seven invoice IDs need review, including a 27-cent difference, a currency mismatch, and a duplicate source invoice. Checking Include matches shows the two matching invoices.](docs/invoice-reconciliation-demo.gif)
+
 ## Try it
 
 Open the [live demo](https://dkupratis-debug.github.io/invoice-reconciliation/) to try the fictional example. Paste two CSV exports to run another comparison in your browser.
@@ -27,7 +29,7 @@ Use those three headers in that order. Supported currencies are USD, CAD, EUR, a
 - Amounts convert to integer cents before comparison. An equal numeric amount with a different currency still needs review.
 - Duplicate IDs get their own finding. A repeated amount is never picked as the authoritative value.
 - The page processes both exports in memory using local JavaScript. It sends no invoice data anywhere and clears stale results after editing.
-- Each file is limited to 500 rows and 64 KB. Validation errors identify the affected export and line.
+- Each file is limited to 500 rows and 64 KB. Validation errors identify the affected export, and errors in a row identify its line.
 
 ## Verify
 
