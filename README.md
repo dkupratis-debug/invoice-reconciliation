@@ -14,6 +14,8 @@ For a local copy, run `python -m http.server 8768 --bind 127.0.0.1` from this fo
 
 The example compares seven distinct invoice IDs. Two match. Five need review, including a 27-cent ledger discrepancy, a currency mismatch, and one duplicate source invoice. **Include matches** shows the matched controls. **Clear exports** empties the inputs and removes their results from the page.
 
+[Follow Dave on GitHub](https://github.com/dkupratis-debug) for small tools that catch spreadsheet mistakes.
+
 ## CSV format
 
 ```csv
