@@ -100,6 +100,9 @@ tbody th { overflow-wrap: anywhere; }
 tbody td:nth-child(2) { font-weight: 620; }
 tbody .matched td:nth-child(2) { font-weight: 400; color: var(--muted); }
 code { overflow-wrap: anywhere; }
+.project-author { margin-top: 1rem; color: var(--muted); font-size: .95rem; }
+.project-author a { color: var(--accent); font-weight: 650; text-underline-offset: .2em; }
+.project-author a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 48rem) {
   .layout { grid-template-columns: minmax(0, 1fr); }
   .header { padding-block: 1.6rem; }
