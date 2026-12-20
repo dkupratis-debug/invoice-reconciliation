@@ -24,7 +24,13 @@ INV-100,USD,1250.00
 INV-101,USD,89.03
 ```
 
-Use those three headers in that order. Supported currencies are USD, CAD, EUR, and GBP. Amounts take up to ten whole digits and two fractional digits. IDs are case-sensitive and can contain letters, digits, underscores, and hyphens. Simple quoted fields and Windows line endings are supported. Fields containing commas or embedded newlines are outside the format. A header-only export is valid.
+Use those three headers in that order. Supported currencies are USD, CAD, EUR, and GBP. Amounts take up to ten whole digits and two fractional digits. IDs are case-sensitive, start with an ASCII letter or digit, and contain at most 64 ASCII letters, digits, underscores, or hyphens. Simple quoted fields and Windows line endings are supported. Fields containing commas or embedded newlines are outside the format. A header-only export is valid.
+
+## Download a comparison
+
+**Download all results CSV** saves every compared invoice ID, including matches even when the on-screen filter hides them. It includes the finding and displayed source/ledger amounts, preserving exact cents. Duplicate IDs remain marked **Duplicate rows**; no repeated amount is selected as authoritative. The `data_source` column marks the bundled example as `fictional` and other input as `user-input`.
+
+The file is generated locally. Editing or silently restoring either input invalidates the saved comparison before filtering or downloading. Compare again to generate a current report. CSV has no column types: when opening it in a spreadsheet, import invoice IDs as text to retain leading zeros.
 
 ## Design
 

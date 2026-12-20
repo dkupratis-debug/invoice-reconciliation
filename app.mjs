@@ -1,4 +1,5 @@
 import { formatAmount, reconcile } from "./reconcile.mjs";
+import { reportCsv } from "./report.mjs";
 
 const $ = id => document.getElementById(id);
 const descriptions = {
@@ -27,9 +28,20 @@ INV-105,USD,450.00
 INV-106,USD,70.00
 `;
 let report;
+let reportInputs;
 let fictionalExample = false;
 
+function currentReport() {
+  if (!report) return false;
+  if ($("source").value !== reportInputs.source || $("ledger").value !== reportInputs.ledger) {
+    invalidateReport();
+    return false;
+  }
+  return true;
+}
+
 function render() {
+  if (!currentReport()) return;
   const rows = $("show-matches").checked ? report.rows : report.differences;
   $("checked").textContent = report.rows.length;
   $("matched").textContent = report.matched;
@@ -68,6 +80,8 @@ function render() {
 
 function clearReport() {
   report = undefined;
+  reportInputs = undefined;
+  if ($("report").contains(document.activeElement)) $("source").focus();
   $("report").hidden = true;
   $("rows").replaceChildren();
   $("checked").textContent = "";
@@ -82,8 +96,12 @@ function clearError() {
 
 function compare() {
   clearError();
+  const source = $("source").value;
+  const ledger = $("ledger").value;
+  fictionalExample = fictionalExample && source === sourceExample && ledger === ledgerExample;
   try {
-    report = reconcile($("source").value, $("ledger").value);
+    report = reconcile(source, ledger);
+    reportInputs = { source, ledger };
     render();
   } catch (error) {
     clearReport();
@@ -97,14 +115,40 @@ $("exports").addEventListener("submit", event => {
   event.preventDefault();
   compare();
 });
-$("exports").addEventListener("input", () => {
+function invalidateReport() {
   fictionalExample = false;
   clearReport();
   clearError();
-  $("status").textContent = "Exports edited. Compare again to refresh the results.";
-});
+  const message = "Exports edited. Compare again to refresh the results.";
+  if ($("status").textContent !== message) $("status").textContent = message;
+}
+$("exports").addEventListener("input", invalidateReport);
 $("show-matches").addEventListener("change", () => {
   if (report) render();
+});
+
+$("download-report").addEventListener("click", () => {
+  if (!currentReport()) return;
+  let url;
+  let link;
+  try {
+    const blob = new Blob([reportCsv(report, fictionalExample)], { type: "text/csv;charset=utf-8" });
+    url = URL.createObjectURL(blob);
+    link = document.createElement("a");
+    link.href = url;
+    link.download = fictionalExample ? "fictional-invoice-comparison.csv" : "invoice-comparison.csv";
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    const context = fictionalExample ? "Fictional example. " : "";
+    $("status").textContent = `${context}CSV download requested for all ${report.rows.length} invoice IDs.`;
+  } catch {
+    $("status").textContent = "The CSV download could not start. Try again.";
+  } finally {
+    link?.remove();
+    // Let the browser initiate the download before releasing its temporary URL.
+    if (url) setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
 });
 
 $("clear-exports").addEventListener("click", () => {
