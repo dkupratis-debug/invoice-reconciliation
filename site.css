@@ -33,6 +33,9 @@ h1, h2, p { margin: 0; }
 h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.05; letter-spacing: -0.04em; }
 h2 { font-size: 1.15rem; letter-spacing: -0.012em; }
 .header p { max-width: 59ch; margin-block-start: 0.8rem; color: var(--muted); }
+.portfolio-return { margin-block-start: 0.7rem; }
+.portfolio-return a { color: var(--accent); font-weight: 650; text-underline-offset: 0.2em; }
+.portfolio-return a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
